@@ -25,9 +25,7 @@ const isLocalDev =
     window.location.hostname === "::1" ||
     window.location.protocol === "file:";
 
-const API_BASE_URL = isLocalDev
-    ? "https://dd.extra-life.org"
-    : "https://extra-life-proxy.extra-life-proxy.workers.dev";
+const API_BASE_URL = "https://dd.extra-life.org";
 
 function wait(ms) {
 

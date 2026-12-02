@@ -4,12 +4,12 @@ This is a donation bar tracker for my Extra Life streams.
 
 ## Architecture
 
-This project is split into two parts:
+This project contains a static frontend and an optional proxy:
 
 - Frontend: static HTML/CSS/JS hosted on GitHub Pages
-- Backend proxy: Cloudflare Worker that forwards requests to the Extra Life API
+- Backend proxy: Cloudflare Worker that can forward requests to the Extra Life API
 
-The browser cannot call the Extra Life API directly from a GitHub Pages site because Extra Life does not send the required CORS headers. The Worker acts as a server-side proxy, so the browser only talks to Cloudflare and Cloudflare talks to Extra Life.
+The frontend currently calls `https://dd.extra-life.org` directly. That host provides the CORS headers needed by both local `file://` usage and GitHub Pages. The Worker remains available if a proxy is needed later.
 
 ## Frontend deployment on GitHub Pages
 
