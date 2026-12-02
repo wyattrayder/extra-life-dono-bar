@@ -80,7 +80,7 @@ The Worker listens on routes like:
 It forwards the request to:
 
 ```text
-https://www.extra-life.org/api/...
+https://dd.extra-life.org/api/...
 ```
 
 and adds the required CORS headers so the GitHub Pages frontend can consume the response.

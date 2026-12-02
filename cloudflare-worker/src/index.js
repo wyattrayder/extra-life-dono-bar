@@ -17,7 +17,7 @@ export default {
     }
 
     const path = url.pathname.replace(/^\/api\//, '');
-    const upstreamUrl = new URL(`https://www.extra-life.org/api/${path}`);
+    const upstreamUrl = new URL(`https://dd.extra-life.org/api/${path}`);
 
     const response = await fetch(upstreamUrl, {
       headers: {

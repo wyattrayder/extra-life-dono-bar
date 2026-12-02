@@ -15,7 +15,6 @@ let incentiveDescriptionCache = new Map();
 let voicesReadyPromise = null;
 let refreshInProgress = false;
 
-const PROXY_BASE_URL = "https://extra-life-proxy.extra-life-proxy.workers.dev";
 const MAX_KNOWN_DONATION_IDS = 2500;
 const MAX_INCENTIVE_CACHE_SIZE = 200;
 const MAX_DONATION_QUEUE_SIZE = 25;
@@ -25,6 +24,10 @@ const isLocalDev =
     window.location.hostname === "127.0.0.1" ||
     window.location.hostname === "::1" ||
     window.location.protocol === "file:";
+
+const API_BASE_URL = isLocalDev
+    ? "https://dd.extra-life.org"
+    : "https://extra-life-proxy.extra-life-proxy.workers.dev";
 
 function wait(ms) {
 
@@ -84,7 +87,7 @@ function waitForVoices(timeoutMs = VOICE_LOAD_TIMEOUT_MS) {
 }
 
 async function getExtraLifeJson(path) {
-    const response = await fetch(`${PROXY_BASE_URL}/api/${path}`);
+    const response = await fetch(`${API_BASE_URL}/api/${path}`);
 
     if (!response.ok) {
         throw new Error(`Request failed: ${response.status} ${response.statusText}`);
