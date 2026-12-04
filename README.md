@@ -9,7 +9,7 @@ This project contains a static frontend and an optional proxy:
 - Frontend: static HTML/CSS/JS hosted on GitHub Pages
 - Backend proxy: Cloudflare Worker that can forward requests to the Extra Life API
 
-The frontend currently calls `https://dd.extra-life.org` directly. That host provides the CORS headers needed by both local `file://` usage and GitHub Pages. The Worker remains available if a proxy is needed later.
+The frontend currently calls `https://dd.extra-life.org` directly. That host provides the CORS headers needed by both local `file://` usage and GitHub Pages. API requests bypass the browser cache because the API otherwise permits responses to be cached for four hours; the bar polls every 30 seconds. The Worker remains available if a proxy is needed later.
 
 ## Frontend deployment on GitHub Pages
 
@@ -56,15 +56,15 @@ https://extra-life-proxy.extra-life-proxy.workers.dev
 npx wrangler deploy
 ```
 
-### 5. Update the frontend URL
+### 5. Optionally use the Worker
 
-The frontend uses the Worker URL in `script.js`:
+To use the Worker instead of the direct API, replace `API_BASE_URL` in `script.js` with your deployed Worker URL:
 
 ```js
-const PROXY_BASE_URL = "https://extra-life-proxy.extra-life-proxy.workers.dev";
+const API_BASE_URL = "https://extra-life-proxy.extra-life-proxy.workers.dev";
 ```
 
-Any fetches to the Extra Life API should go through this Cloudflare URL rather than the raw Extra Life domain.
+The frontend will then send its API requests through the Worker.
 
 ## Worker behavior
 
@@ -103,6 +103,5 @@ http://localhost:8787/api/participants/565898
 ## Notes
 
 - GitHub Pages handles the public frontend.
-- Cloudflare Workers handles the API proxy.
-- This keeps the setup free and avoids browser CORS restrictions.
-- The frontend repo and Worker repo can be separate projects, but both are connected by the Worker URL configured in the frontend.
+- Cloudflare Workers is optional and can provide an API proxy.
+- If used, the frontend and Worker are connected by the Worker URL configured in the frontend.

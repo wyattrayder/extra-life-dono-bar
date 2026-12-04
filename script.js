@@ -85,7 +85,7 @@ function waitForVoices(timeoutMs = VOICE_LOAD_TIMEOUT_MS) {
 }
 
 async function getExtraLifeJson(path) {
-    const response = await fetch(`${API_BASE_URL}/api/${path}`);
+    const response = await fetch(`${API_BASE_URL}/api/${path}`, { cache: "no-store" });
 
     if (!response.ok) {
         throw new Error(`Request failed: ${response.status} ${response.statusText}`);
